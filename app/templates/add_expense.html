@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Add Expense - Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-plus-circle"></i> Add New Expense
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" novalidate>
+                    <div class="mb-3">
+                        <label for="category" class="form-label">
+                            <i class="bi bi-tag"></i> Category
+                        </label>
+                        <select class="form-select" id="category" name="category" required>
+                            <option value="">-- Select a category --</option>
+                            {% for cat in categories %}
+                            <option value="{{ cat }}">{{ cat }}</option>
+                            {% endfor %}
+                        </select>
+                        <div class="invalid-feedback">
+                            Please select a category.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">
+                            <i class="bi bi-textarea-t"></i> Description
+                        </label>
+                        <input type="text" class="form-control" id="description" name="description" 
+                               placeholder="What did you spend on?" required maxlength="200">
+                        <div class="invalid-feedback">
+                            Description is required.
+                        </div>
+                        <small class="form-text text-muted">Max 200 characters</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="amount" class="form-label">
+                            <i class="bi bi-currency-dollar"></i> Amount
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input type="number" class="form-control" id="amount" name="amount" 
+                                   placeholder="0.00" step="0.01" min="0" required>
+                        </div>
+                        <div class="invalid-feedback">
+                            Please enter a valid amount.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="date" class="form-label">
+                            <i class="bi bi-calendar3"></i> Date
+                        </label>
+                        <input type="date" class="form-control" id="date" name="date" 
+                               value="{{ today }}" required>
+                        <div class="invalid-feedback">
+                            Please select a date.
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle"></i> Add Expense
+                        </button>
+                        <a href="{{ url_for('main.index') }}" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Quick Tips -->
+        <div class="card mt-4 bg-light">
+            <div class="card-header">
+                <h5 class="mb-0">
+                    <i class="bi bi-lightbulb"></i> Tips
+                </h5>
+            </div>
+            <div class="card-body">
+                <ul class="mb-0">
+                    <li>Be specific with descriptions for better tracking</li>
+                    <li>Choose the most relevant category</li>
+                    <li>Enter the date of the actual expense</li>
+                    <li>You can edit or delete expenses later</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Form validation
+    (function() {
+        'use strict';
+        window.addEventListener('load', function() {
+            var forms = document.querySelectorAll('form[novalidate]');
+            Array.prototype.slice.call(forms)
+                .forEach(function(form) {
+                    form.addEventListener('submit', function(event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault();
+                            event.stopPropagation();
+                        }
+                        form.classList.add('was-validated');
+                    }, false);
+                });
+        }, false);
+    })();
+</script>
+{% endblock %}

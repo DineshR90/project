@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Subscription - Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="mb-4"><i class="bi bi-pencil-square"></i> Edit Subscription</h1>
+            
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST" novalidate>
+                        <div class="mb-3">
+                            <label for="person_name" class="form-label">
+                                <i class="bi bi-person"></i> Person Name <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="person_name" name="person_name" 
+                                   value="{{ subscription.person_name }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">
+                                <i class="bi bi-card-text"></i> Description <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="description" name="description"
+                                   value="{{ subscription.description }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="category" class="form-label">
+                                <i class="bi bi-tag"></i> Category <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">-- Select a Category --</option>
+                                {% for cat in categories %}
+                                <option value="{{ cat }}" {% if cat == subscription.category %}selected{% endif %}>
+                                    {{ cat }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="amount" class="form-label">
+                                <i class="bi bi-currency-rupee"></i> Monthly Amount (₹) <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" class="form-control" id="amount" name="amount"
+                                   value="{{ subscription.amount }}" step="0.01" min="0" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="start_date" class="form-label">
+                                <i class="bi bi-calendar"></i> Start Date <span class="text-danger">*</span>
+                            </label>
+                            <input type="date" class="form-control" id="start_date" name="start_date"
+                                   value="{{ subscription.start_date.strftime('%Y-%m-%d') }}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="end_date" class="form-label">
+                                <i class="bi bi-calendar-x"></i> End Date (Optional)
+                            </label>
+                            <input type="date" class="form-control" id="end_date" name="end_date"
+                                   value="{% if subscription.end_date %}{{ subscription.end_date.strftime('%Y-%m-%d') }}{% endif %}">
+                            <small class="text-muted">Leave empty if this subscription is ongoing</small>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="is_active" name="is_active"
+                                   {% if subscription.is_active %}checked{% endif %}>
+                            <label class="form-check-label" for="is_active">
+                                <i class="bi bi-check-circle"></i> Active
+                            </label>
+                            <small class="text-muted d-block">Uncheck to deactivate this subscription</small>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{{ url_for('subscriptions.list_subscriptions') }}" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Update Subscription
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-3" role="alert">
+                <h6 class="alert-heading"><i class="bi bi-info-circle"></i> Subscription Details</h6>
+                <p class="mb-0">
+                    <strong>Created:</strong> {{ subscription.created_at.strftime('%Y-%m-%d %H:%M:%S') }}<br>
+                    <strong>Status:</strong> {% if subscription.is_active %}<span class="badge bg-success">Active</span>{% else %}<span class="badge bg-danger">Inactive</span>{% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 text-center">
+        <a href="{{ url_for('subscriptions.list_subscriptions') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Subscriptions
+        </a>
+    </div>
+</div>
+
+<style>
+    .form-label {
+        font-weight: 500;
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+    }
+</style>
+{% endblock %}

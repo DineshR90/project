@@ -1,0 +1,15 @@
+# Parking Slot Manager System - Requirements
+# No external packages required! This system uses only Python standard library.
+
+# Python Version: 3.7+
+
+# Built-in modules used:
+# - tkinter (GUI framework)
+# - datetime (Time tracking)
+# - sqlite3 (Database for parking history)
+# - os (File operations)
+# - typing (Type hints)
+
+# Optional: Install tkinter separately on Linux if not included
+# Ubuntu/Debian: sudo apt-get install python3-tk
+# Fedora: sudo dnf install python3-tkinter

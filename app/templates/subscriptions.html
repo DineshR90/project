@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Monthly Subscriptions - Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1><i class="bi bi-calendar-check"></i> Monthly Subscriptions</h1>
+            <p class="text-muted">Manage recurring monthly subscriptions for people</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ url_for('subscriptions.add_subscription') }}" class="btn btn-primary btn-lg">
+                <i class="bi bi-plus-circle"></i> Add Subscription
+            </a>
+        </div>
+    </div>
+
+    {% if subscriptions %}
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <div class="card stat-card monthly">
+                <div class="card-body">
+                    <div class="stat-label">Total Monthly Subscriptions</div>
+                    <div class="stat-value">₹{{ "%.2f"|format(total_monthly) }}</div>
+                    <small>{{ subscriptions|length }} active subscription(s)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-light">
+            <h5 class="mb-0">
+                <i class="bi bi-list-check"></i> Active Subscriptions
+            </h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Person</th>
+                        <th>Description</th>
+                        <th>Category</th>
+                        <th>Monthly Amount</th>
+                        <th>Start Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for subscription in subscriptions %}
+                    <tr>
+                        <td>
+                            <strong>{{ subscription.person_name }}</strong>
+                        </td>
+                        <td>
+                            {{ subscription.description }}
+                        </td>
+                        <td>
+                            <span class="badge badge-category bg-info">
+                                {{ subscription.category }}
+                            </span>
+                        </td>
+                        <td>
+                            <strong class="text-success">₹{{ "%.2f"|format(subscription.amount) }}</strong>
+                        </td>
+                        <td>
+                            {{ subscription.start_date.strftime('%Y-%m-%d') }}
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <a href="{{ url_for('subscriptions.edit_subscription', id=subscription.id) }}" 
+                                   class="btn btn-sm btn-outline-primary" title="Edit">
+                                    <i class="bi bi-pencil"></i> Edit
+                                </a>
+                                <a href="{{ url_for('subscriptions.delete_subscription', id=subscription.id) }}" 
+                                   class="btn btn-sm btn-outline-danger" 
+                                   onclick="return confirm('Are you sure you want to deactivate this subscription?')" 
+                                   title="Delete">
+                                    <i class="bi bi-trash"></i> Delete
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center py-5">
+        <h4><i class="bi bi-inbox"></i> No Active Subscriptions</h4>
+        <p class="mb-3">You haven't added any monthly subscriptions yet.</p>
+        <a href="{{ url_for('subscriptions.add_subscription') }}" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add Your First Subscription
+        </a>
+    </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<style>
+    .badge-category {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.75rem;
+    }
+</style>
+{% endblock %}

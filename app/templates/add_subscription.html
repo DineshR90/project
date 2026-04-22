@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Add Subscription - Expense Tracker{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h1 class="mb-4"><i class="bi bi-plus-circle"></i> Add Monthly Subscription</h1>
+            
+            <div class="card">
+                <div class="card-body p-4">
+                    <form method="POST" novalidate>
+                        <div class="mb-3">
+                            <label for="person_name" class="form-label">
+                                <i class="bi bi-person"></i> Person Name <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="person_name" name="person_name" 
+                                   placeholder="e.g., John Doe, Family, Yourself" required>
+                            <small class="text-muted">Who is this subscription for?</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="description" class="form-label">
+                                <i class="bi bi-card-text"></i> Description <span class="text-danger">*</span>
+                            </label>
+                            <input type="text" class="form-control" id="description" name="description"
+                                   placeholder="e.g., Netflix Premium, Gym Membership, Insurance" required>
+                            <small class="text-muted">What is this subscription for?</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="category" class="form-label">
+                                <i class="bi bi-tag"></i> Category <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">-- Select a Category --</option>
+                                {% for cat in categories %}
+                                <option value="{{ cat }}">{{ cat }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="amount" class="form-label">
+                                <i class="bi bi-currency-rupee"></i> Monthly Amount (₹) <span class="text-danger">*</span>
+                            </label>
+                            <input type="number" class="form-control" id="amount" name="amount"
+                                   placeholder="0.00" step="0.01" min="0" required>
+                            <small class="text-muted">How much per month?</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="start_date" class="form-label">
+                                <i class="bi bi-calendar"></i> Start Date <span class="text-danger">*</span>
+                            </label>
+                            <input type="date" class="form-control" id="start_date" name="start_date"
+                                   value="{{ today }}" required>
+                            <small class="text-muted">When does this subscription start?</small>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                            <a href="{{ url_for('subscriptions.list_subscriptions') }}" class="btn btn-outline-secondary">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Add Subscription
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-3" role="alert">
+                <h6 class="alert-heading"><i class="bi bi-info-circle"></i> Subscription Information</h6>
+                <p class="mb-0">
+                    A monthly subscription will be tracked as a recurring expense on the same day each month. 
+                    You can manage and update subscriptions anytime.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 text-center">
+        <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<style>
+    .form-label {
+        font-weight: 500;
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+    }
+</style>
+{% endblock %}
