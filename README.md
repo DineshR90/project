@@ -22,7 +22,7 @@ A modern web application to track and manage your expenses using Flask, SQLite, 
 ## Project Structure
 
 ```
-Exp-project/
+flask/
 ├── app/
 │   ├── templates/
 │   │   ├── base.html           # Base template with navbar
@@ -49,7 +49,7 @@ Exp-project/
 
 ```bash
 # Navigate to the project directory
-cd c:\Users\hp\Downloads\Exp-project
+cd c:\Users\hp\Downloads\flask
 
 # Install required packages
 pip install -r requirements.txt
@@ -106,22 +106,133 @@ The application will start on `http://127.0.0.1:5000`
 
 ### GET `/api/expenses`
 Returns all expenses in JSON format
+```json
+[
+  {
+    "id": 1,
+    "category": "Food & Dining",
+    "description": "Lunch at restaurant",
+    "amount": 25.50,
+    "date": "2026-04-21",
+    "created_at": "2026-04-21 10:30:45"
+  }
+]
+```
 
 ### GET `/api/statistics`
 Returns expense statistics
+```json
+{
+  "total": 250.75,
+  "count": 10,
+  "by_category": {
+    "Food & Dining": 85.25,
+    "Transportation": 50.00,
+    "Entertainment": 115.50
+  }
+}
+```
 
 ## Database
 
-SQLite database with automatic table creation on first run.
+The application uses SQLite with automatic database creation. The database file (`expenses.db`) is created automatically in the project directory on first run.
 
-## Quick Start (Windows)
+### Database Schema
 
-```bash
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the app
-python run.py
+**Expenses Table:**
+```sql
+CREATE TABLE expenses (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    category VARCHAR(50) NOT NULL,
+    description VARCHAR(200) NOT NULL,
+    amount FLOAT NOT NULL,
+    date DATE NOT NULL,
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+)
 ```
 
-Visit: http://127.0.0.1:5000
+## Configuration
+
+Edit `app/config.py` to customize:
+
+```python
+SECRET_KEY = 'your-secret-key'                    # Change for production
+SQLALCHEMY_DATABASE_URI = 'sqlite:///expenses.db' # Database location
+```
+
+## Customization
+
+### Adding New Categories
+
+Edit `app/routes.py` and update the `CATEGORIES` list:
+
+```python
+CATEGORIES = [
+    'Food & Dining',
+    'Transportation',
+    # Add your categories here
+]
+```
+
+### Styling
+
+- Custom styles are in `base.html` within the `<style>` tag
+- Bootstrap classes are used throughout templates
+- Modify colors by editing CSS variables in `:root`
+
+## Troubleshooting
+
+### Issue: Database Lock Error
+**Solution:** Delete `expenses.db` and restart the app
+
+### Issue: Port 5000 Already in Use
+**Solution:** Edit `run.py` and change the port:
+```python
+app.run(debug=True, host='127.0.0.1', port=5001)
+```
+
+### Issue: Packages Not Installing
+**Solution:** Use a virtual environment:
+```bash
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+## Production Deployment
+
+For production:
+
+1. Change `SECRET_KEY` in `app/config.py`
+2. Set `debug=False` in `run.py`
+3. Use production database (PostgreSQL recommended)
+4. Use WSGI server (Gunicorn)
+
+```bash
+# Example with Gunicorn
+pip install gunicorn
+gunicorn -w 4 -b 0.0.0.0:5000 run:app
+```
+
+## Future Enhancements
+
+- 📱 Mobile responsive improvements
+- 📊 Advanced reporting and charts
+- 💾 Export to CSV/PDF
+- 👥 Multi-user support
+- 🔐 User authentication
+- 💳 Recurring expenses
+- 🏷️ Tags and custom categories
+- 📈 Budget alerts and goals
+
+## License
+
+This project is open source and available for personal and educational use.
+
+## Support
+
+For issues or questions, check the code comments and inline documentation.
+
+---
+
+Happy expense tracking! 💰

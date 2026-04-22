@@ -16,23 +16,23 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [OK] Python found
+echo ✓ Python found
 echo.
 
 REM Create virtual environment if it doesn't exist
 if not exist "venv" (
     echo Creating virtual environment...
     python -m venv venv
-    echo [OK] Virtual environment created
+    echo ✓ Virtual environment created
 ) else (
-    echo [OK] Virtual environment already exists
+    echo ✓ Virtual environment already exists
 )
 
 echo.
 echo Activating virtual environment...
 call venv\Scripts\activate.bat
 
-echo [OK] Virtual environment activated
+echo ✓ Virtual environment activated
 echo.
 
 echo Installing dependencies...
@@ -44,7 +44,7 @@ if errorlevel 1 (
     exit /b 1
 )
 
-echo [OK] Dependencies installed
+echo ✓ Dependencies installed
 echo.
 
 echo ====================================
